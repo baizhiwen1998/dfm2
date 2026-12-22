@@ -1,1 +1,22 @@
-https://github.com/baizhiwen1998/dfm2/edit/master/.github/workflows/build.yml
+name: build-dfm
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd /tmp
+          wget -q https://dl.google.com/android/repository/android-ndk-r27d-linux.zip
+          unzip -q android-ndk-r27d-linux.zip
+      - run: |
+          /tmp/android-ndk-r27d/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang++ -O2 -std=c++17 demo.cpp libFATFISH.a -o dfm_demo -llog -landroid
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dfm_demo
+          path: dfm_demo
