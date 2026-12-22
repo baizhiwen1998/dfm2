@@ -10,9 +10,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: android-actions/setup-android@v3
       - run: |
-          CXX=$(find $ANDROID_NDK_HOME -name "aarch64-linux-android*-clang++" | head -1)
+          cd /tmp
+          wget -q https://dl.google.com/android/repository/android-ndk-r27d-linux.zip
+          unzip -q android-ndk-r27d-linux.zip
+      - run: |
+          CXX=$(find /tmp/android-ndk-r27d -name "aarch64-linux-android*-clang++" | head -1)
           echo "compiler: $CXX"
           $CXX -O2 -std=c++17 -flto -fuse-ld=lld demo.cpp libFATFISH.a -o dfm_demo -llog -landroid
       - uses: actions/upload-artifact@v4
