@@ -15,7 +15,11 @@ jobs:
           wget -q https://dl.google.com/android/repository/android-ndk-r27d-linux.zip
           unzip -q android-ndk-r27d-linux.zip
       - run: |
-          /tmp/android-ndk-r27d/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang++ -O2 -std=c++17 demo.cpp libFATFISH.a -o dfm_demo -llog -landroid
+          ls /tmp/android-ndk-r27d/toolchains/llvm/prebuilt/
+      - run: |
+          CXX=$(find /tmp/android-ndk-r27d -name "aarch64-linux-android*-clang++" | head -1)
+          echo "使用编译器: $CXX"
+          $CXX -O2 -std=c++17 demo.cpp libFATFISH.a -o dfm_demo -llog -landroid
       - uses: actions/upload-artifact@v4
         with:
           name: dfm_demo
